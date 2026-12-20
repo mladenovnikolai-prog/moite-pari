@@ -393,7 +393,7 @@ function analysisWin() {
   const val = d => anUnit === 'pct' ? (total ? (d.value / total * 100).toFixed(1) + '%' : '0%') : fmt(d.value);
   let chart;
   if (anMode === 'pie') {
-    chart = `<div style="display:flex;gap:16px;flex:1;min-height:0"><div class="donut" style="align-self:flex-start">${donutSVG(data, 250, 'Разходи ' + anYear)}</div>
+    chart = `<div class="pieflex"><div class="donut">${donutSVG(data, isMobile() ? 230 : 250, 'Разходи ' + anYear)}</div>
       <div class="list" style="padding:4px 10px">${data.map(d => `<div class="li">${ic(d.icon, d.color, 28)}<div class="nm">${esc(d.name)}</div><b>${val(d)}</b></div>`).join('') || '<div class="empty">Няма разходи за годината</div>'}</div></div>`;
   } else {
     const max = Math.max(1, ...data.map(d => d.value)), bw = 74, H = 280, W = Math.max(640, data.length * bw + 20);

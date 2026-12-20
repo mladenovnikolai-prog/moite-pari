@@ -197,3 +197,9 @@ body.mob .box.sm{width:100vw}
 body.mob #toast{bottom:80px;right:10px;left:10px;max-width:none}
 body.mob .shell{min-width:0}
 body.mob .wbar{gap:6px}
+
+.pieflex{display:flex;gap:16px;flex:1;min-height:0}
+.pieflex .donut{align-self:flex-start}
+body.mob .pieflex{flex-direction:column;align-items:center;gap:10px}
+body.mob .pieflex .donut{align-self:center;flex:none}
+body.mob .pieflex .list{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
