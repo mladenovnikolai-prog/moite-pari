@@ -452,6 +452,7 @@ function render() {
   document.querySelectorAll('table.t[data-rs]').forEach(tb => applyCols(tb));
   if (!isMobile()) fitRows();
   renderSync();
+  try { if (window.AndroidBridge) window.AndroidBridge.setTotal(fmt(totalBalance())); } catch { }
 }
 function fitRows() {
   const box = $('#dashbox'); if (!box) return;
@@ -758,7 +759,7 @@ window.addEventListener('online', pushSoon);
   showToast();
   initSync();
   const q = new URLSearchParams(location.search).get('add');          // пряк път от иконата на телефона
-  if (q === 'expense' || q === 'income') openTxModal({ kind: q });
+  if (q === 'expense' || q === 'income') { openTxModal({ kind: q }); try { history.replaceState(null, '', location.pathname); } catch { } }
 })();
 
 window.__mm = { get state() { return state; }, notifications, budgetItems, balance, totalBalance, commit, set, del, canon, mergeRemote, evalExpr, openTxModal, markPaid };
