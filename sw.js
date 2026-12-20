@@ -1,4 +1,4 @@
-const CACHE = 'mymoney-v10';
+const CACHE = 'mymoney-v11';
 const SHELL = ['./', './index.html', './style.css', './app.js', './config.js', './icons.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

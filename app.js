@@ -45,6 +45,7 @@ function seed() {
     planned: [],
     history: [],
     budgets: [],
+    isSeed: true,          // нов празен профил: при първо влизане в синхронизацията приема данните от облака
   };
 }
 let state;
@@ -630,7 +631,7 @@ function renderSync() {
 function setSync(s) { syncStatus = s; renderSync(); }
 function pushSoon() {
   clearTimeout(pushTimer);
-  if (!fb || !fb.user) return;
+  if (!fb || !fb.user || state.isSeed) return;
   pushTimer = setTimeout(async () => {
     const s = canon(); if (s === remoteStr) return setSync('ok');
     try { await fb.setDoc(fb.ref, { state: s, t: Date.now() }); remoteStr = s; setSync('ok'); } catch { setSync('error'); }
@@ -649,7 +650,14 @@ async function initSync() {
       if (!user) return setSync('login');
       setSync('syncing'); fb.ref = F.doc(db, 'users', user.uid);
       unsub = F.onSnapshot(fb.ref, snap => {
-        if (snap.exists()) { remoteStr = snap.data().state; try { if (mergeRemote(JSON.parse(remoteStr))) { persist(); render(); } } catch { } }
+        if (snap.exists()) {
+          remoteStr = snap.data().state;
+          try {
+            const r = JSON.parse(remoteStr);
+            if (state.isSeed) { for (const c of COLL) state[c] = r[c] || []; delete state.isSeed; persist(); render(); }
+            else if (mergeRemote(r)) { persist(); render(); }
+          } catch { }
+        }
         setSync('ok'); pushSoon();
       }, () => setSync('error'));
     });
